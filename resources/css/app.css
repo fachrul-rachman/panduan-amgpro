@@ -943,6 +943,37 @@
         font-variant-numeric: tabular-nums;
         color: #132d54;
     }
+    .amg-password {
+        display: flex;
+        align-items: center;
+        background: white;
+        border: 1px solid #d5e2f1;
+        border-radius: 12px;
+    }
+    .amg-password:focus-within {
+        border-color: #1064df;
+        box-shadow: 0 0 0 3px #1064df22;
+    }
+    .amg-form .amg-password input {
+        border: 0;
+        outline: 0;
+        background: transparent;
+    }
+    .amg-password button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        flex: none;
+        border: 0;
+        background: transparent;
+        color: #596f8c;
+        cursor: pointer;
+    }
+    .amg-password button:hover {
+        color: #135bcb;
+    }
     .amg-changes {
         margin: 8px 0 0 18px;
         list-style: disc;

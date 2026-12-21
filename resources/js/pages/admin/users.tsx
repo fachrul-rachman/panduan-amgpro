@@ -7,6 +7,7 @@ import { FormActions, FormErrors } from '@/components/ui/form-parts';
 import IconButton from '@/components/ui/icon-button';
 import Modal, { useConfirm } from '@/components/ui/modal';
 import PageHeader from '@/components/ui/page-header';
+import PasswordInput from '@/components/ui/password-input';
 import type { User } from '@/types/auth';
 
 function UserForm({
@@ -73,8 +74,7 @@ function UserForm({
             </label>
             <label>
                 Kata sandi {user && '(opsional)'}
-                <input
-                    type="password"
+                <PasswordInput
                     autoComplete="new-password"
                     minLength={12}
                     required={!user}
@@ -86,8 +86,7 @@ function UserForm({
             </label>
             <label>
                 Konfirmasi kata sandi
-                <input
-                    type="password"
+                <PasswordInput
                     autoComplete="new-password"
                     required={!user || !!form.data.password}
                     value={form.data.password_confirmation}

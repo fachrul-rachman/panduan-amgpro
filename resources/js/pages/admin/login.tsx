@@ -1,6 +1,7 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
 import AmgLayout from '@/components/amg-layout';
+import PasswordInput from '@/components/ui/password-input';
 
 export default function Login() {
     const form = useForm({ email: '', password: '' });
@@ -35,8 +36,7 @@ export default function Login() {
                     )}
                     <label>
                         Kata sandi
-                        <input
-                            type="password"
+                        <PasswordInput
                             autoComplete="current-password"
                             value={form.data.password}
                             onChange={(event) =>
