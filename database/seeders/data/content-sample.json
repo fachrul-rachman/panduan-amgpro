@@ -1,0 +1,95 @@
+{
+    "topics": [
+        {
+            "name": "Greeting",
+            "prompt": "Assalamualaikum",
+            "message_1": "Assalamu'alaikum Warahmatullahi Wabarakatuh. 🙏🏻\nTerima kasih telah menghubungi *Contoh Memorial Garden, _pemakaman muslim contoh._*\nPerkenalkan, saya *_[Nama Agen]_*, agen resmi No. *AZHR-XXXXXX.*\nDengan siapa saya berbicara? 😊",
+            "message_2": "Wa'alaikumussalam Warahmatullahi Wabarakatuh. 🙏🏻\nTerima kasih telah menghubungi *Contoh Memorial Garden.*\nSaya *[Nama Agen]*, agen No. *AZHR-XXXXXX.* Boleh tahu dengan Bapak/Ibu siapa saya berbicara? 😊"
+        },
+        {
+            "name": "Kavling Single",
+            "prompt": "Saya minat untuk 1 orang",
+            "message_1": "Baik, [Nama Customer]. 😊\nUntuk 1 orang, [Nama Agen] rekomendasikan tipe *Single* ({single.ukuran}).\nHarga Normal: ~{single.harga_normal}~\n🏷️*Promo {periode.nama} Diskon {single.diskon}*\n*{single.harga_promo}*\nCukup dengan *Booking Fee {single.booking_fee}* sudah bisa pesan kavling.\nKhusus pelunasan maks. 7 hari ada *TAMBAHAN DISKON {single.diskon_tambahan}*, menjadi *{single.harga_7_hari}*.\n_Tidak berlaku untuk pembelian walk-in._\n*Catatan:* paket prosesi {layanan.standard-funeral}/lubang.",
+            "message_2": "Siap, [Nama Customer]. 😊\nTipe *Single* ({single.ukuran}):\n▪️ Harga Normal: ~{single.harga_normal}~\n▪️ Harga Promo: *{single.harga_promo}*\n▪️ Booking Fee: {single.booking_fee}\n▪️ Pelunasan 7 hari: *{single.harga_7_hari}* (hemat {single.hemat_7_hari})\nMau [Nama Agen] bantu jadwalkan kunjungan? 🙏🏻"
+        },
+        {
+            "name": "Kavling Single (Cicilan)",
+            "prompt": "Boleh dijelaskan cicilannya?",
+            "message_1": "Tentu, [Nama Customer]. 😊\nTipe *Single* tersedia dengan *Cicilan 12 bulan.*\nHarga Normal: ~{single.cicilan_harga_normal}~\n🏷️*Promo {periode.nama} Diskon {single.diskon}*\n*{single.cicilan_harga_promo}*\n*Simulasi Pembayaran:*\n▪️ Booking Fee: {single.booking_fee}\n▪️ DP 20%: {single.dp}\n▪️ Sisa DP: {single.sisa_dp}\n✨*Cicilan hanya {single.cicilan_bulanan}/bulan selama 12 bulan.*",
+            "message_2": "Baik, [Nama Customer]. 😊\nCicilan *Single* 12 bulan, harga promo *{single.cicilan_harga_promo}* (hemat {single.hemat_cicilan}).\nDP {single.dp} (sudah termasuk booking fee {single.booking_fee}), lalu *{single.cicilan_bulanan}/bulan*."
+        },
+        {
+            "name": "4 Lubang (Family)",
+            "prompt": "Kebutuhan saya untuk 4 lubang",
+            "message_1": "Baik, [Nama Customer]. 😊\nUntuk 4 orang, [Nama Agen] rekomendasikan 3 pilihan:\n*1. FAMILY (Rekomendasi)*\n▪️ Family A: ~{family-a.harga_normal}~ *{family-a.harga_promo}*\n▪️ Family B: ~{family-b.harga_normal}~ *{family-b.harga_promo}*\nBF {family-b.booking_fee}.\n*2. DOUBLE (2 Kavling)*\n~{super-double.harga_normal}~ *{super-double.harga_promo}*\nBF {super-double.booking_fee}.\n*3. SINGLE (4 Kavling)*\n~{single.harga_normal*4}~ *{single.harga_promo*4}*\nBF {single.booking_fee*4}.",
+            "message_2": "Siap, [Nama Customer]. 😊\nUntuk 4 lubang:\n▪️ Family A *{family-a.harga_promo}*\n▪️ Family B *{family-b.harga_promo}*\n▪️ 4 Single *{single.harga_promo*4}*\nPelunasan maks. 7 hari: Family A {family-a.harga_7_hari}, Family B {family-b.harga_7_hari}."
+        },
+        {
+            "name": "Biaya Prosesi",
+            "prompt": "Biaya prosesi itu dapat apa saja?",
+            "message_1": "Baik, [Nama Customer]. 😊\nBiaya *{layanan.standard-funeral} per lubang makam* sudah termasuk paket prosesi pemakaman & batu nisan.\n✅ Gali & tutup makam\n✅ Pendamping prosesi\n✅ Perlengkapan prosesi",
+            "message_2": "Siap, [Nama Customer]. 😊\nPaket prosesi standar: *{layanan.standard-funeral}/lubang*. Relokasi: *{layanan.relocation}*. Mobil dari Jabodetabek: {layanan.vehicle-jabodetabek}."
+        },
+        {
+            "name": "Lokasi",
+            "prompt": "Di mana lokasinya?",
+            "message_1": "Baik, [Nama Customer]. 😊\n*Contoh Memorial Garden* berlokasi di kota contoh.\n📍*Alamat:* Jl. Contoh No. 1.\nMau [Nama Agen] bantu jadwalkan kunjungan? 🙏🏻",
+            "message_2": "Tentu, [Nama Customer]. 😊\nLokasi kami: Jl. Contoh No. 1. Silakan kunjungi *Contoh Memorial Garden* kapan saja pada jam operasional. 🙏🏻"
+        }
+    ],
+    "faq_categories": [
+        "A. Produk dan Fasilitas",
+        "B. Lokasi dan Akses",
+        "C. Pembayaran dan Promo"
+    ],
+    "faqs": [
+        {
+            "category": "A. Produk dan Fasilitas",
+            "question": "1. Apa saja tipe kavling yang tersedia?",
+            "answer": "Tersedia beberapa tipe kavling:\n\n- **Single**: 1 lubang untuk 1 orang.\n- **Double**: 2 lubang berdampingan.\n- **Family**: 4 lubang atau lebih untuk keluarga.\n\nLihat denah lengkap di [halaman contoh](https://example.com/denah)."
+        },
+        {
+            "category": "A. Produk dan Fasilitas",
+            "question": "2. Apakah ada biaya perawatan?",
+            "answer": "Tidak ada iuran perawatan bulanan. Perawatan rumput sudah termasuk di dalam harga kavling."
+        },
+        {
+            "category": "B. Lokasi dan Akses",
+            "question": "3. Di mana lokasinya?",
+            "answer": "Lokasi contoh berada di Jl. Contoh No. 1. Kunjungan dilayani setiap hari pada jam operasional."
+        },
+        {
+            "category": "B. Lokasi dan Akses",
+            "question": "4. Apakah bisa survei lokasi sebelum membeli?",
+            "answer": "Bisa. Silakan hubungi agen untuk menjadwalkan **survei lokasi**."
+        },
+        {
+            "category": "C. Pembayaran dan Promo",
+            "question": "5. Apakah tersedia cicilan?",
+            "answer": "Tersedia cicilan 12 bulan dengan DP 20%. Booking fee sudah termasuk dalam DP."
+        },
+        {
+            "category": "C. Pembayaran dan Promo",
+            "question": "6. Bagaimana cara memesan?",
+            "answer": "Hubungi agen, pilih tipe kavling, lalu bayar booking fee untuk mengamankan kavling."
+        }
+    ],
+    "links": [
+        {
+            "label": "Video Contoh 1",
+            "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+        },
+        {
+            "label": "Video Contoh 2",
+            "url": "https://youtu.be/YE7VzlLtp-4"
+        },
+        {
+            "label": "Dokumen Kerja Sama Contoh",
+            "url": "https://example.com/dokumen"
+        },
+        {
+            "label": "Komunitas Agen Contoh",
+            "url": "https://example.com/komunitas"
+        }
+    ]
+}

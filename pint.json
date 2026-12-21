@@ -1,0 +1,4 @@
+{
+    "preset": "laravel",
+    "exclude": ["example", "example_host"]
+}

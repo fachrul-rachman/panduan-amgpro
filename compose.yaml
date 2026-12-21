@@ -1,0 +1,27 @@
+name: panduan-amgpro-dev
+
+services:
+    app:
+        build:
+            context: .
+            target: development
+        env_file: .env
+        environment:
+            APP_ENV: local
+            APP_URL: http://panduan-amgpro.test
+            DB_CONNECTION: pgsql
+            DB_HOST: host.docker.internal
+            DB_PORT: 5432
+            DB_DATABASE: panduan-amgpro-dev
+            DB_USERNAME: postgres
+        ports:
+            - '127.0.0.1:8096:8000'
+        volumes:
+            - .:/var/www/html
+            - vendor:/var/www/html/vendor
+            - node_modules:/var/www/html/node_modules
+        command: sh -c "npm run build && php artisan serve --host=0.0.0.0 --port=8000"
+
+volumes:
+    vendor:
+    node_modules:

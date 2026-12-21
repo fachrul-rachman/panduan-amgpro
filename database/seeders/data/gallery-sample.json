@@ -1,0 +1,77 @@
+{
+    "categories": [
+        {
+            "name": "Sitemap",
+            "promo": false
+        },
+        {
+            "name": "Promo Bulanan",
+            "promo": true
+        },
+        {
+            "name": "Photo Product",
+            "promo": false
+        },
+        {
+            "name": "Cover Product",
+            "promo": false
+        }
+    ],
+    "items": [
+        {
+            "category": "Promo Bulanan",
+            "name": "Promo Single",
+            "drive_id": "SampleDriveIdPromoSingle0000"
+        },
+        {
+            "category": "Promo Bulanan",
+            "name": "Promo Double",
+            "drive_id": "SampleDriveIdPromoDouble0000"
+        },
+        {
+            "category": "Promo Bulanan",
+            "name": "Promo Family",
+            "drive_id": "SampleDriveIdPromoFamily0000"
+        },
+        {
+            "category": "Sitemap",
+            "name": "Masterplan Contoh",
+            "drive_id": "SampleDriveIdMasterplan00000"
+        },
+        {
+            "category": "Sitemap",
+            "name": "Sitemap Contoh A4",
+            "drive_id": "SampleDriveIdSitemapA4000000"
+        },
+        {
+            "category": "Photo Product",
+            "name": "Single (1)",
+            "drive_id": "SampleDriveIdSingle100000000"
+        },
+        {
+            "category": "Photo Product",
+            "name": "Single (2)",
+            "drive_id": "SampleDriveIdSingle200000000"
+        },
+        {
+            "category": "Photo Product",
+            "name": "Double (1)",
+            "drive_id": "SampleDriveIdDouble100000000"
+        },
+        {
+            "category": "Photo Product",
+            "name": "Family (1)",
+            "drive_id": "SampleDriveIdFamily100000000"
+        },
+        {
+            "category": "Cover Product",
+            "name": "Cover Single",
+            "drive_id": "SampleDriveIdCoverSingle0000"
+        },
+        {
+            "category": "Cover Product",
+            "name": "Cover Double",
+            "drive_id": "SampleDriveIdCoverDouble0000"
+        }
+    ]
+}

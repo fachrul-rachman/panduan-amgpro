@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 168" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs>
+<linearGradient id="mist" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#85beff"/></linearGradient>
+<g id="tower"><path fill="url(#mist)" d="M-5 0L-4-81L-7-88H-4V-100L0-112L4-100V-88H7L4-81L5 0"/><path stroke="#498ee2" d="M-6-85H6M-4-97H4M1-76V-38"/></g>
+<g id="dome"><path fill="url(#mist)" d="M-35 0V-49Q-45-71 0-91Q45-71 35-49V0"/><path fill="#99c9fb" d="M0-91Q34-67 22-49H35Q45-71 0-91"/><path stroke="#558fd9" stroke-width="3" d="M-37-49H37"/><path d="M0-91V-102" stroke="white"/><path fill="white" d="M4-105A5 5 0 1 1-3-111Q-4-104 4-105"/><path fill="#598fde" d="M-9 0V-26Q-9-33 0-38Q9-33 9-26V0M-26 0V-23Q-26-28-21-29Q-16-28-16-23V0M16 0V-23Q16-28 21-29Q26-28 26-23V0"/></g></defs>
+<circle cx="432" cy="93" r="71" fill="#fff" opacity=".09"/><circle cx="432" cy="93" r="57" fill="#fff" opacity=".12"/>
+<path fill="#9ed3ff" opacity=".54" d="M230 168Q310 110 355 123T480 87V168"/>
+<use href="#tower" transform="translate(358 161) scale(.91)"/><use href="#tower" transform="translate(461 159) scale(1.21)"/><use href="#dome" transform="translate(409 163) scale(1.06)"/><use href="#dome" transform="translate(365 166) scale(.64)"/><use href="#dome" transform="translate(454 169) scale(.67)"/>
+<path fill="#428ceb" d="M223 168Q285 136 337 146T480 134V168"/><path fill="#115dce" d="M190 168Q258 142 348 158T480 147V168"/><path stroke="white" opacity=".7" fill="none" stroke-width="1.5" d="M310 49q6-1 10 4q1-6 8-8M331 35q4 0 6 3q1-4 5-5"/></svg>
