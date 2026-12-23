@@ -5,6 +5,7 @@ import {
     Images,
     Link2,
     MessageCircleMore,
+    Store,
     type LucideIcon,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -52,6 +53,13 @@ export const sections: {
         description: 'Foto dan album Al Azhar Memorial Garden.',
         icon: Images,
     },
+    {
+        id: 'wa-business',
+        label: 'WA Business',
+        title: 'WhatsApp Business',
+        description: 'Panduan menyiapkan profil dan katalog produk.',
+        icon: Store,
+    },
 ];
 
 export function Brand({ admin = false }: { admin?: boolean }) {
@@ -70,7 +78,7 @@ export function Brand({ admin = false }: { admin?: boolean }) {
     );
 }
 
-/** The agent-facing page: a header with the five modules (bottom bar on phones). The login page uses it without a section. */
+/** The agent-facing page: a header with the six modules (bottom bar on phones). The login page uses it without a section. */
 export default function AmgLayout({
     children,
     section,

@@ -31,6 +31,9 @@ class GalleryCategoryController extends Controller
         if ($category->is_monthly_promo) {
             throw ValidationException::withMessages(['delete' => 'Kategori promo bulanan tidak dapat dihapus.']);
         }
+        if ($category->role !== null) {
+            throw ValidationException::withMessages(['delete' => 'Kategori ini dipakai menu WA Business dan tidak dapat dihapus.']);
+        }
         if ($category->items()->exists()) {
             throw ValidationException::withMessages(['delete' => 'Kategori masih memiliki foto.']);
         }

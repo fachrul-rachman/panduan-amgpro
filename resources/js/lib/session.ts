@@ -26,3 +26,19 @@ export function clearSession(key: string) {
         // Storage unavailable.
     }
 }
+
+/** Values kept on this device, shared by the pages: the agent's name and AZHR code. */
+export const stored = (key: string) => {
+    try {
+        return localStorage.getItem(key) ?? '';
+    } catch {
+        return '';
+    }
+};
+export const store = (key: string, value: string) => {
+    try {
+        localStorage.setItem(key, value);
+    } catch {
+        // Private browsing: keep working without remembering.
+    }
+};

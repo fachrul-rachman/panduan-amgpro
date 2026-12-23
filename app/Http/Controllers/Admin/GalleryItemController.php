@@ -21,6 +21,8 @@ class GalleryItemController extends Controller
             'name' => ['required', 'string', 'max:120'],
             'url' => ['required', 'string', 'max:2048'],
             'position' => ['required', 'integer', 'min:1', 'max:100000'],
+            'product_ids' => ['sometimes', 'array'],
+            'product_ids.*' => ['integer', 'distinct', 'exists:products,id'],
         ]);
         $driveId = GalleryRows::driveId($data['url']);
         if ($driveId === null) {
@@ -34,6 +36,10 @@ class GalleryItemController extends Controller
             throw ValidationException::withMessages(['url' => 'Foto ini sudah ada pada kategori yang sama.']);
         }
         $item->update(['gallery_category_id' => $data['gallery_category_id'], 'name' => trim($data['name']), 'drive_id' => $driveId, 'position' => $data['position']]);
+        // An empty list removes every tag; a request without the field keeps them.
+        if ($request->has('product_ids')) {
+            $item->products()->sync($data['product_ids'] ?? []);
+        }
 
         return back()->with('success', 'Foto berhasil diperbarui.');
     }

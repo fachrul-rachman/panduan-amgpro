@@ -3,25 +3,10 @@ import { useEffect, useState } from 'react';
 import AmgLayout, { sections } from '@/components/amg-layout';
 import CopyToast from '@/components/copy-toast';
 import WhatsappPreview from '@/components/whatsapp-preview';
-import { loadSession, saveSession } from '@/lib/session';
+import { loadSession, saveSession, store, stored } from '@/lib/session';
 import { useCopy } from '@/lib/use-copy';
 import { personalize, plainText } from '@/lib/whatsapp';
 import type { QuickReplyTopic } from '@/types/content';
-
-const stored = (key: string) => {
-    try {
-        return localStorage.getItem(key) ?? '';
-    } catch {
-        return '';
-    }
-};
-const store = (key: string, value: string) => {
-    try {
-        localStorage.setItem(key, value);
-    } catch {
-        // Private browsing: keep working without remembering.
-    }
-};
 
 export default function QuickReplies({
     topics,

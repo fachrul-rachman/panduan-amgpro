@@ -106,6 +106,7 @@ class GalleryRows
         $existing = GalleryItem::query()->get()->keyBy(fn (GalleryItem $item) => $item->gallery_category_id.'|'.self::key($item->name));
         $positions = GalleryItem::query()->selectRaw('gallery_category_id, max(position) as last')->groupBy('gallery_category_id')->pluck('last', 'gallery_category_id');
         $nextCategory = (int) GalleryCategory::query()->max('position');
+        $tagger = new ProductTagger;
 
         foreach ($plan as $row) {
             $category = $categories->get(self::key($row['category']));
@@ -117,7 +118,8 @@ class GalleryRows
             if ($old === null) {
                 $position = (int) ($positions[$category->id] ?? 0) + 1;
                 $positions[$category->id] = $position;
-                GalleryItem::query()->create(['gallery_category_id' => $category->id, 'name' => $row['name'], 'drive_id' => $row['drive_id'], 'position' => $position]);
+                $item = GalleryItem::query()->create(['gallery_category_id' => $category->id, 'name' => $row['name'], 'drive_id' => $row['drive_id'], 'position' => $position]);
+                $tagger->tag($item->setRelation('category', $category));
             } elseif ($old->drive_id !== $row['drive_id']) {
                 $old->update(['drive_id' => $row['drive_id']]);
             }

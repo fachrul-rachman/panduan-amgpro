@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['name', 'is_monthly_promo', 'position'])]
+#[Fillable(['name', 'is_monthly_promo', 'role', 'position'])]
 class GalleryCategory extends Model
 {
     /** @return array<string, string> */

@@ -39,12 +39,15 @@ export type GalleryItem = {
     name: string;
     drive_id: string;
 };
+export type ProductName = { id: number; name: string };
+export type TaggedGalleryItem = GalleryItem & { product_ids: number[] };
 export type AdminGalleryCategory = GalleryCategory & {
     is_monthly_promo: boolean;
     position: number;
     items_count: number;
+    role: 'cover' | 'photo' | 'sampul' | null;
 };
-export type AdminGalleryItem = GalleryItem & { position: number };
+export type AdminGalleryItem = TaggedGalleryItem & { position: number };
 export type GalleryInputRow = { category: string; name: string; url: string };
 export type GalleryPlanRow = {
     category: string;
@@ -52,4 +55,20 @@ export type GalleryPlanRow = {
     drive_id: string;
     action: 'new' | 'update' | 'same';
     new_category: boolean;
+};
+export type CatalogProduct = {
+    id: number;
+    name: string;
+    description: string;
+    photos: GalleryItem[];
+};
+export type AdminCatalogProduct = {
+    id: number;
+    name: string;
+    photo_count: number;
+    intro: string;
+    walkway: string;
+    specification: string;
+    extra_info: string;
+    preview: string;
 };

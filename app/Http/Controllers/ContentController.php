@@ -7,6 +7,7 @@ use App\Models\FaqCategory;
 use App\Models\GalleryCategory;
 use App\Models\GalleryItem;
 use App\Models\ImportantLink;
+use App\Models\Product;
 use App\Models\QuickReplyTopic;
 use App\Services\PricingCatalog;
 use App\Services\ReplyTemplate;
@@ -49,7 +50,13 @@ class ContentController extends Controller
             'items' => GalleryItem::query()
                 ->join('gallery_categories', 'gallery_categories.id', '=', 'gallery_items.gallery_category_id')
                 ->orderBy('gallery_categories.position')->orderBy('gallery_items.position')->orderBy('gallery_items.id')
-                ->get(['gallery_items.id', 'gallery_items.gallery_category_id', 'gallery_items.name', 'gallery_items.drive_id']),
+                ->with('products:id')
+                ->get(['gallery_items.id', 'gallery_items.gallery_category_id', 'gallery_items.name', 'gallery_items.drive_id'])
+                ->map(fn (GalleryItem $item) => [
+                    ...$item->only(['id', 'gallery_category_id', 'name', 'drive_id']),
+                    'product_ids' => $item->products->pluck('id')->all(),
+                ]),
+            'products' => Product::query()->orderBy('id')->get(['id', 'name']),
         ]);
     }
 

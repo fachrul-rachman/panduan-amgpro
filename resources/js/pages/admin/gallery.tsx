@@ -1,4 +1,4 @@
-import { Head, router, useForm } from '@inertiajs/react';
+import { Head, router, useForm, usePage } from '@inertiajs/react';
 import {
     Download,
     ExternalLink,
@@ -33,6 +33,7 @@ import type {
     AdminGalleryItem,
     GalleryInputRow,
     GalleryPlanRow,
+    ProductName,
 } from '@/types/content';
 
 const actionLabel = {
@@ -290,10 +291,12 @@ function ImportGallery({
 function PhotoForm({
     item,
     categories,
+    products,
     onDone,
 }: {
     item: AdminGalleryItem;
     categories: AdminGalleryCategory[];
+    products: ProductName[];
     onDone: () => void;
 }) {
     const form = useForm({
@@ -301,7 +304,11 @@ function PhotoForm({
         name: item.name,
         url: driveView(item.drive_id),
         position: item.position,
+        product_ids: item.product_ids,
     });
+    const role = categories.find(
+        (category) => category.id === form.data.gallery_category_id,
+    )?.role;
     function submit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         form.put(`/admin/gallery-items/${item.id}`, {
@@ -365,6 +372,35 @@ function PhotoForm({
                     }
                 />
             </label>
+            {(role === 'cover' || role === 'photo') && (
+                <fieldset className="amg-checklist">
+                    <legend>Produk (dipakai di katalog WA Business)</legend>
+                    {products.map((product) => (
+                        <label className="amg-checkbox" key={product.id}>
+                            <input
+                                type="checkbox"
+                                checked={form.data.product_ids.includes(
+                                    product.id,
+                                )}
+                                onChange={(event) =>
+                                    form.setData(
+                                        'product_ids',
+                                        event.target.checked
+                                            ? [
+                                                  ...form.data.product_ids,
+                                                  product.id,
+                                              ]
+                                            : form.data.product_ids.filter(
+                                                  (id) => id !== product.id,
+                                              ),
+                                    )
+                                }
+                            />
+                            {product.name}
+                        </label>
+                    ))}
+                </fieldset>
+            )}
             <FormErrors errors={form.errors} />
             <FormActions processing={form.processing} onCancel={onDone} />
         </form>
@@ -426,8 +462,9 @@ function CategoryForm({
 export default function AdminGallery({
     categories,
     items,
+    products,
     tab,
-}: Props & { tab: 'foto' | 'kategori' }) {
+}: Props & { products: ProductName[]; tab: 'foto' | 'kategori' }) {
     const [photoEdit, setPhotoEdit] = useState<AdminGalleryItem | null>(null);
     const [categoryEdit, setCategoryEdit] = useState<
         AdminGalleryCategory | 'new' | null
@@ -436,13 +473,28 @@ export default function AdminGallery({
     const [importing, setImporting] = useState(false);
     const [filter, setFilter] = useState(0);
     const [term, setTerm] = useState('');
+    // 0: all photos, -1: photos without a product tag, otherwise a product id.
+    // A link from WA Business opens the list filtered by its product.
+    const { url } = usePage();
+    const [productFilter, setProductFilter] = useState(
+        () => Number(new URLSearchParams(url.split('?')[1]).get('produk')) || 0,
+    );
     const { ask, dialog } = useConfirm();
     const needle = term.trim().toLowerCase();
     const shown = items.filter(
         (item) =>
             (!filter || item.gallery_category_id === filter) &&
+            (!productFilter ||
+                (productFilter === -1
+                    ? item.product_ids.length === 0
+                    : item.product_ids.includes(productFilter))) &&
             item.name.toLowerCase().includes(needle),
     );
+    const productNames = (ids: number[]) =>
+        products
+            .filter((product) => ids.includes(product.id))
+            .map((product) => product.name)
+            .join(', ');
     const categoryName = (id: number) =>
         categories.find((category) => category.id === id)?.name;
 
@@ -501,6 +553,21 @@ export default function AdminGallery({
                 {tab === 'foto' ? (
                     <>
                         <div className="amg-toolbar">
+                            <select
+                                aria-label="Filter produk"
+                                value={productFilter}
+                                onChange={(event) =>
+                                    setProductFilter(Number(event.target.value))
+                                }
+                            >
+                                <option value={0}>Semua produk</option>
+                                <option value={-1}>Tanpa produk</option>
+                                {products.map((product) => (
+                                    <option key={product.id} value={product.id}>
+                                        {product.name}
+                                    </option>
+                                ))}
+                            </select>
                             <SearchInput
                                 label="Cari foto"
                                 placeholder="Cari nama foto…"
@@ -529,8 +596,12 @@ export default function AdminGallery({
                             items={shown}
                             getKey={(item) => item.id}
                             rowLabel={(item) => item.name}
-                            resetKey={`${term}|${filter}`}
-                            empty="Foto tidak ditemukan."
+                            resetKey={`${term}|${filter}|${productFilter}`}
+                            empty={
+                                productFilter > 0 && !needle && !filter
+                                    ? 'Belum ada foto untuk produk ini. Tambah foto, atau centang produknya pada foto yang sudah ada.'
+                                    : 'Foto tidak ditemukan.'
+                            }
                             onBulkDelete={async (ids) =>
                                 (await ask({
                                     title: 'Hapus foto terpilih',
@@ -554,6 +625,8 @@ export default function AdminGallery({
                                                 item.gallery_category_id,
                                             )}{' '}
                                             • Urutan {item.position}
+                                            {item.product_ids.length > 0 &&
+                                                ` • ${productNames(item.product_ids)}`}
                                         </small>
                                     </div>
                                 </div>
@@ -612,6 +685,11 @@ export default function AdminGallery({
                                             Promo bulanan
                                         </span>
                                     )}
+                                    {category.role && (
+                                        <span className="amg-badge">
+                                            WA Business
+                                        </span>
+                                    )}
                                 </strong>
                                 <small>
                                     {category.items_count} foto • Urutan{' '}
@@ -626,25 +704,28 @@ export default function AdminGallery({
                                     label={`Edit ${category.name}`}
                                     onClick={() => setCategoryEdit(category)}
                                 />
-                                {!category.is_monthly_promo && (
-                                    <IconButton
-                                        icon={Trash2}
-                                        label={`Hapus ${category.name}`}
-                                        danger
-                                        onClick={async () => {
-                                            if (
-                                                await ask({
-                                                    title: 'Hapus kategori',
-                                                    message: `Hapus kategori ${category.name}?`,
-                                                })
-                                            )
-                                                router.delete(
-                                                    `/admin/gallery-categories/${category.id}`,
-                                                    { preserveScroll: true },
-                                                );
-                                        }}
-                                    />
-                                )}
+                                {!category.is_monthly_promo &&
+                                    !category.role && (
+                                        <IconButton
+                                            icon={Trash2}
+                                            label={`Hapus ${category.name}`}
+                                            danger
+                                            onClick={async () => {
+                                                if (
+                                                    await ask({
+                                                        title: 'Hapus kategori',
+                                                        message: `Hapus kategori ${category.name}?`,
+                                                    })
+                                                )
+                                                    router.delete(
+                                                        `/admin/gallery-categories/${category.id}`,
+                                                        {
+                                                            preserveScroll: true,
+                                                        },
+                                                    );
+                                            }}
+                                        />
+                                    )}
                             </>
                         )}
                     />
@@ -659,6 +740,7 @@ export default function AdminGallery({
                     <PhotoForm
                         item={photoEdit}
                         categories={categories}
+                        products={products}
                         onDone={() => setPhotoEdit(null)}
                     />
                 )}

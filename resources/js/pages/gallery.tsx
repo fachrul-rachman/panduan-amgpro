@@ -4,7 +4,12 @@ import AmgLayout, { sections } from '@/components/amg-layout';
 import SearchInput from '@/components/ui/search-input';
 import DriveImage from '@/components/drive-image';
 import { driveDownload, driveView } from '@/lib/drive';
-import type { GalleryCategory, GalleryItem } from '@/types/content';
+import type {
+    GalleryCategory,
+    GalleryItem,
+    ProductName,
+    TaggedGalleryItem,
+} from '@/types/content';
 
 function Lightbox({
     items,
@@ -112,19 +117,31 @@ function Lightbox({
 export default function Gallery({
     categories,
     items,
+    products,
 }: {
     categories: GalleryCategory[];
-    items: GalleryItem[];
+    items: TaggedGalleryItem[];
+    products: ProductName[];
 }) {
     const page = sections.find((entry) => entry.id === 'gallery')!;
     const [category, setCategory] = useState(0);
     const [term, setTerm] = useState('');
+    const [product, setProduct] = useState(0);
     const [open, setOpen] = useState<number | null>(null);
     const names = new Map(categories.map((entry) => [entry.id, entry.name]));
     const needle = term.trim().toLowerCase();
-    const shown = items.filter(
+    const inCategory = items.filter(
+        (item) => !category || item.gallery_category_id === category,
+    );
+    // Only products that have a photo here; the dropdown stays hidden without any.
+    const choices = category
+        ? products.filter((entry) =>
+              inCategory.some((item) => item.product_ids.includes(entry.id)),
+          )
+        : [];
+    const shown = inCategory.filter(
         (item) =>
-            (!category || item.gallery_category_id === category) &&
+            (!product || item.product_ids.includes(product)) &&
             `${names.get(item.gallery_category_id)} ${item.name}`
                 .toLowerCase()
                 .includes(needle),
@@ -154,12 +171,33 @@ export default function Gallery({
                             key={entry.id}
                             aria-pressed={category === entry.id}
                             className={category === entry.id ? 'is-active' : ''}
-                            onClick={() => setCategory(entry.id)}
+                            onClick={() => {
+                                setCategory(entry.id);
+                                setProduct(0);
+                            }}
                         >
                             {entry.name}
                         </button>
                     ))}
                 </div>
+                {choices.length > 0 && (
+                    <div className="amg-toolbar">
+                        <select
+                            aria-label="Filter produk"
+                            value={product}
+                            onChange={(event) =>
+                                setProduct(Number(event.target.value))
+                            }
+                        >
+                            <option value={0}>Semua produk</option>
+                            {choices.map((entry) => (
+                                <option key={entry.id} value={entry.id}>
+                                    {entry.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                )}
                 <p className="amg-muted" role="status">
                     {shown.length
                         ? `${shown.length} gambar`

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\GalleryCategory;
 use App\Models\GalleryItem;
+use App\Models\Product;
 use App\Services\GalleryRows;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -19,7 +20,11 @@ class GalleryController extends Controller
     {
         return Inertia::render('admin/gallery', [
             'categories' => GalleryCategory::query()->withCount('items')->orderBy('position')->orderBy('id')->get(),
-            'items' => GalleryItem::query()->orderBy('position')->orderBy('id')->get(['id', 'gallery_category_id', 'name', 'drive_id', 'position']),
+            'items' => GalleryItem::query()->with('products:id')->orderBy('position')->orderBy('id')->get()->map(fn (GalleryItem $item) => [
+                ...$item->only(['id', 'gallery_category_id', 'name', 'drive_id', 'position']),
+                'product_ids' => $item->products->pluck('id')->all(),
+            ]),
+            'products' => Product::query()->orderBy('id')->get(['id', 'name']),
             'tab' => $tab,
         ]);
     }

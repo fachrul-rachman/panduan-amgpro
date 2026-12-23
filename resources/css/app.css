@@ -238,6 +238,87 @@
         display: grid;
         gap: 24px;
     }
+    .amg-steps {
+        list-style: decimal;
+        padding-left: 20px;
+        display: grid;
+        gap: 14px;
+        margin: 14px 0;
+        font-size: 14px;
+    }
+    .amg-copy-text {
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+        background: #f4f8fe;
+        border: 1px solid #dfe9f5;
+        border-radius: 12px;
+        padding: 12px;
+        margin: 8px 0 12px;
+        font-size: 14px;
+        font-weight: 400;
+    }
+    .amg-rules > div {
+        display: grid;
+        grid-template-columns: minmax(130px, 220px) 1fr;
+        gap: 10px;
+        padding: 8px 0;
+        border-top: 1px solid #dfe9f5;
+        font-size: 14px;
+    }
+    .amg-rules dt {
+        font-weight: 600;
+    }
+    .amg-wrap-actions {
+        flex-wrap: wrap;
+        margin-bottom: 4px;
+    }
+    .amg-zoom {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: zoom-in;
+    }
+    .amg-zoom img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    .amg-zoom.is-zoomed {
+        width: 1086px;
+        cursor: zoom-out;
+    }
+    .amg-example {
+        display: block;
+        width: 100%;
+        max-width: 640px;
+        margin: 0 auto 12px;
+        border-radius: 12px;
+    }
+    /* A product has many photos: keep two or more per row, also on phones. */
+    .amg-faq .amg-tiles {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+    /* The download icon stays on the same line as its caption. */
+    .amg-tile span svg {
+        display: inline;
+        vertical-align: -2px;
+    }
+    .amg-checklist {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 8px;
+        max-height: 220px;
+        overflow-y: auto;
+        border: 1px solid #d5e2f1;
+        border-radius: 12px;
+        padding: 12px;
+    }
+    .amg-checklist legend {
+        font-size: 14px;
+        font-weight: 600;
+    }
     .amg-fields-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
@@ -1370,7 +1451,8 @@
     .amg-section-tabs {
         display: none;
     }
-    .amg-admin.is-collapsed .amg-section-tabs {
+    .amg-admin.is-collapsed .amg-section-tabs,
+    .amg-section-tabs.is-always {
         display: flex;
     }
 

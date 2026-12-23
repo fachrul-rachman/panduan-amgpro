@@ -15,8 +15,10 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\PromotionPeriodController;
 use App\Http\Controllers\Admin\QuickReplyController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\WhatsappBusinessController as AdminWhatsappBusinessController;
 use App\Http\Controllers\CalculatorController;
 use App\Http\Controllers\ContentController;
+use App\Http\Controllers\WhatsappBusinessController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', CalculatorController::class)->name('home');
@@ -24,6 +26,8 @@ Route::get('/balas-cepat', [ContentController::class, 'quickReplies'])->name('po
 Route::get('/faq', [ContentController::class, 'faq'])->name('portal.faq');
 Route::get('/link-penting', [ContentController::class, 'links'])->name('portal.links');
 Route::get('/gallery', [ContentController::class, 'gallery'])->name('portal.gallery');
+Route::get('/wa-business', [WhatsappBusinessController::class, 'profile'])->name('portal.wa-profile');
+Route::get('/wa-business/katalog', [WhatsappBusinessController::class, 'catalog'])->name('portal.wa-catalog');
 
 Route::prefix('admin')->group(function () {
     Route::middleware('guest')->group(function () {
@@ -65,6 +69,9 @@ Route::prefix('admin')->group(function () {
         Route::delete('gallery-items', [GalleryItemController::class, 'bulkDestroy']);
         Route::resource('gallery-items', GalleryItemController::class)->parameters(['gallery-items' => 'item'])->only(['update', 'destroy']);
         Route::resource('gallery-categories', GalleryCategoryController::class)->parameters(['gallery-categories' => 'category'])->only(['store', 'update', 'destroy']);
+        Route::get('/konten/wa-business', [AdminWhatsappBusinessController::class, 'index'])->name('admin.wa-business');
+        Route::put('wa-business', [AdminWhatsappBusinessController::class, 'updateSettings']);
+        Route::put('wa-business/products/{product}', [AdminWhatsappBusinessController::class, 'updateEntry']);
         Route::middleware('can:manage-users')->group(function () {
             Route::get('users', [UserController::class, 'index'])->name('admin.users.index');
             Route::post('users', [UserController::class, 'store'])->name('admin.users.store');

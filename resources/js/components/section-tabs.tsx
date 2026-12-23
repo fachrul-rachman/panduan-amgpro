@@ -7,13 +7,19 @@ export default function SectionTabs({
     tabs,
     current,
     label,
+    always = false,
 }: {
     tabs: readonly Tab[];
     current: string;
     label: string;
+    /** Agent pages have no sidebar, so their tabs are always shown. */
+    always?: boolean;
 }) {
     return (
-        <nav className="amg-section-tabs" aria-label={label}>
+        <nav
+            className={`amg-section-tabs${always ? ' is-always' : ''}`}
+            aria-label={label}
+        >
             {tabs.map((tab) => (
                 <Link
                     key={tab.id}

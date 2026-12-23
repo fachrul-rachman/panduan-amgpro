@@ -8,6 +8,7 @@ import {
     MessageCircleMore,
     PanelLeftClose,
     PanelLeftOpen,
+    Store,
     Users,
     type LucideIcon,
 } from 'lucide-react';
@@ -75,6 +76,12 @@ const items: {
         href: '/admin/konten/gallery',
         icon: Images,
         children: galleryTabs,
+    },
+    {
+        id: 'wa-business',
+        label: 'WA Business',
+        href: '/admin/konten/wa-business',
+        icon: Store,
     },
 ];
 
