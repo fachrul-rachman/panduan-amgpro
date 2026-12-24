@@ -141,7 +141,7 @@ export default function WaProfile({ covers }: { covers: GalleryItem[] }) {
                                             size={14}
                                             aria-hidden="true"
                                         />{' '}
-                                        Unduh {photo.name}
+                                        Simpan {photo.name}
                                     </span>
                                 </a>
                             ))}

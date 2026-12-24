@@ -107,7 +107,7 @@ function Lightbox({
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    Unduh
+                    Simpan
                 </a>
             </div>
         </dialog>

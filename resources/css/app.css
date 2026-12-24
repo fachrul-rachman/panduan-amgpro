@@ -1666,4 +1666,28 @@
             gap: 16px;
         }
     }
+
+    /* Own arrow, so it keeps its distance from the right edge. */
+    select:not([multiple]) {
+        appearance: none;
+        padding-right: 42px;
+        background: white
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23596f8c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+            no-repeat right 14px center;
+        cursor: pointer;
+    }
+    .amg-faq-card {
+        margin-bottom: 12px;
+        padding: 2px 16px;
+        border: 1px solid #dfe9f5;
+        border-radius: 14px;
+    }
+    .amg-faq-card[open] summary {
+        color: #0d58c9;
+    }
+    .amg-faq-card .amg-answer {
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: #eef5ff;
+    }
 }

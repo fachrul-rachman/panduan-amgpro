@@ -7,6 +7,7 @@ import DriveImage from '@/components/drive-image';
 import SectionTabs from '@/components/section-tabs';
 import SearchInput from '@/components/ui/search-input';
 import { driveDownload } from '@/lib/drive';
+import { keepInView } from '@/lib/keep-in-view';
 import { useCopy } from '@/lib/use-copy';
 import { waTabs } from '@/lib/wa-tabs';
 import type { CatalogProduct } from '@/types/content';
@@ -25,8 +26,8 @@ function Guide() {
             <summary>Cara membuat dan mengisi katalog</summary>
             <ol className="amg-steps">
                 <li>
-                    <strong>Siapkan foto.</strong> Unduh foto produk di bawah
-                    dan simpan di galeri HP.
+                    <strong>Siapkan foto.</strong> Simpan foto produk di bawah
+                    ke galeri HP.
                 </li>
                 <li>
                     <strong>Buka katalog.</strong> Di WhatsApp Business pilih
@@ -105,7 +106,12 @@ export default function WaCatalog({
                         : 'Produk tidak ditemukan.'}
                 </p>
                 {shown.map((product) => (
-                    <details className="amg-faq" key={product.id}>
+                    <details
+                        className="amg-faq"
+                        key={product.id}
+                        name="produk"
+                        onToggle={keepInView}
+                    >
                         <summary>
                             {product.name}{' '}
                             {product.photos.length === 0 && (
@@ -158,7 +164,7 @@ export default function WaCatalog({
                                                 size={14}
                                                 aria-hidden="true"
                                             />{' '}
-                                            Unduh
+                                            Simpan
                                         </span>
                                     </a>
                                 ))}

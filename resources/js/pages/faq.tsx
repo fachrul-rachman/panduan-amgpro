@@ -5,6 +5,7 @@ import SearchInput from '@/components/ui/search-input';
 import CopyToast from '@/components/copy-toast';
 import FaqAnswer from '@/components/faq-answer';
 import { faqCopyText } from '@/lib/faq-text';
+import { keepInView } from '@/lib/keep-in-view';
 import { useCopy } from '@/lib/use-copy';
 import type { Faq, FaqCategory } from '@/types/content';
 
@@ -71,7 +72,12 @@ export default function FaqPage({
                         <div key={entry.id}>
                             <h3 className="amg-faq-group">{entry.name}</h3>
                             {rows.map((faq) => (
-                                <details className="amg-faq" key={faq.id}>
+                                <details
+                                    className="amg-faq amg-faq-card"
+                                    key={faq.id}
+                                    name="faq"
+                                    onToggle={keepInView}
+                                >
                                     <summary>{faq.question}</summary>
                                     <FaqAnswer text={faq.answer} />
                                     <button
